@@ -1,0 +1,426 @@
+import type {
+  BrandingSettings,
+  Category,
+  GalleryImage,
+  Product,
+  ProductImage,
+  WhatsAppSettings,
+} from "@/types";
+
+const now = new Date().toISOString();
+
+const image = (seed: string) =>
+  `https://images.unsplash.com/${seed}?auto=format&fit=crop&w=1200&q=80`;
+
+export const mockCategories: Category[] = [
+  {
+    id: "cat-teacher",
+    name: "Teacher Gifts",
+    slug: "teacher-gifts",
+    description: "Heartwarming mirror boards to thank amazing teachers.",
+    image_url: image("photo-1523297736436-3566151620b5"),
+    is_active: true,
+    sort_order: 1,
+  },
+  {
+    id: "cat-birthday",
+    name: "Birthday Gifts",
+    slug: "birthday-gifts",
+    description: "Cheerful custom mirror art for birthday celebrations.",
+    image_url: image("photo-1464349153735-7db50ed83c84"),
+    is_active: true,
+    sort_order: 2,
+  },
+  {
+    id: "cat-couple",
+    name: "Couple Gifts",
+    slug: "couple-gifts",
+    description: "Romantic keepsakes for anniversaries and love stories.",
+    image_url: image("photo-1516589091380-5d60191a7b4f"),
+    is_active: true,
+    sort_order: 3,
+  },
+  {
+    id: "cat-wedding",
+    name: "Wedding Gifts",
+    slug: "wedding-gifts",
+    description: "Elegant custom pieces for weddings and nikah moments.",
+    image_url: image("photo-1511285560929-80b456fea0bc"),
+    is_active: true,
+    sort_order: 4,
+  },
+  {
+    id: "cat-family",
+    name: "Family Gifts",
+    slug: "family-gifts",
+    description: "Meaningful mirror art celebrating family milestones.",
+    image_url: image("photo-1511895426328-dc8714191300"),
+    is_active: true,
+    sort_order: 5,
+  },
+  {
+    id: "cat-grad",
+    name: "Graduation Gifts",
+    slug: "graduation-gifts",
+    description: "Bright boards for graduation pride and memories.",
+    image_url: image("photo-1523050854058-8df90110c9f1"),
+    is_active: true,
+    sort_order: 6,
+  },
+  {
+    id: "cat-corp",
+    name: "Corporate Gifts",
+    slug: "corporate-gifts",
+    description: "Premium appreciation gifts for teams and clients.",
+    image_url: image("photo-1515187029135-18ee286d815b"),
+    is_active: true,
+    sort_order: 7,
+  },
+  {
+    id: "cat-islamic",
+    name: "Islamic Quote Gifts",
+    slug: "islamic-quote-gifts",
+    description: "Custom mirror quotes inspired by faith and gratitude.",
+    image_url: image("photo-1522407183863-c0bf22561825"),
+    is_active: true,
+    sort_order: 8,
+  },
+  {
+    id: "cat-name",
+    name: "Custom Name Gifts",
+    slug: "custom-name-gifts",
+    description: "Name-focused mirror art in colorful handmade styles.",
+    image_url: image("photo-1509909756405-be0199881695"),
+    is_active: true,
+    sort_order: 9,
+  },
+  {
+    id: "cat-photo",
+    name: "Photo Mirror Gifts",
+    slug: "photo-mirror-gifts",
+    description: "Your photo + custom text beautifully framed in acrylic.",
+    image_url: image("photo-1469474968028-56623f02e42e"),
+    is_active: true,
+    sort_order: 10,
+  },
+];
+
+const productList: Omit<Product, "images" | "category">[] = [
+  {
+    id: "prod-1",
+    name: "Be The Reason Mirror Board",
+    slug: "be-the-reason-mirror-board",
+    price: 89,
+    price_label: "From RM89",
+    description:
+      "Colorful floral mirror board with motivational quote and personalized name.",
+    category_id: "cat-teacher",
+    occasion: "Teacher Gifts",
+    sizes: ["A5", "A4", "A3"],
+    customization_options: [
+      "Name",
+      "Date",
+      "Quote / message",
+      "Preferred color",
+      "Gift wrapping",
+    ],
+    production_time: "3-5 working days",
+    is_featured: true,
+    is_bestseller: true,
+    is_active: true,
+    created_at: now,
+    updated_at: now,
+  },
+  {
+    id: "prod-2",
+    name: "Thank You Teacher Board",
+    slug: "thank-you-teacher-board",
+    price: 79,
+    price_label: "From RM79",
+    description: "Teacher appreciation mirror board with pastel floral accents.",
+    category_id: "cat-teacher",
+    occasion: "Teacher Gifts",
+    sizes: ["A5", "A4"],
+    customization_options: ["Name", "Date", "Quote / message", "Gift wrapping"],
+    production_time: "3-4 working days",
+    is_featured: true,
+    is_bestseller: true,
+    is_active: true,
+    created_at: now,
+    updated_at: now,
+  },
+  {
+    id: "prod-3",
+    name: "Couple Love Mirror Art",
+    slug: "couple-love-mirror-art",
+    price: 109,
+    price_label: "From RM109",
+    description: "Romantic custom mirror art with names, date, and heartfelt text.",
+    category_id: "cat-couple",
+    occasion: "Couple Gifts",
+    sizes: ["A4", "A3"],
+    customization_options: [
+      "Name",
+      "Date",
+      "Quote / message",
+      "Photo",
+      "Preferred color",
+    ],
+    production_time: "4-6 working days",
+    is_featured: true,
+    is_bestseller: true,
+    is_active: true,
+    created_at: now,
+    updated_at: now,
+  },
+  {
+    id: "prod-4",
+    name: "Birthday Bloom Board",
+    slug: "birthday-bloom-board",
+    price: 89,
+    price_label: "From RM89",
+    description: "Birthday-themed floral mirror board with custom wishes.",
+    category_id: "cat-birthday",
+    occasion: "Birthday Gifts",
+    sizes: ["A5", "A4", "A3"],
+    customization_options: ["Name", "Date", "Quote / message", "Preferred color"],
+    production_time: "3-5 working days",
+    is_featured: true,
+    is_bestseller: false,
+    is_active: true,
+    created_at: now,
+    updated_at: now,
+  },
+  {
+    id: "prod-5",
+    name: "Floral Initials Mirror",
+    slug: "floral-initials-mirror",
+    price: 99,
+    price_label: "From RM99",
+    description: "Elegant initial-based mirror art with playful hand-drawn florals.",
+    category_id: "cat-name",
+    occasion: "Custom Name Gifts",
+    sizes: ["A4", "A3"],
+    customization_options: ["Name", "Preferred color", "Gift wrapping", "Bulk quantity"],
+    production_time: "4-6 working days",
+    is_featured: true,
+    is_bestseller: false,
+    is_active: true,
+    created_at: now,
+    updated_at: now,
+  },
+  {
+    id: "prod-6",
+    name: "Graduation Memory Mirror",
+    slug: "graduation-memory-mirror",
+    price: 99,
+    price_label: "From RM99",
+    description: "Celebrate graduation milestones with colorful personalized mirror art.",
+    category_id: "cat-grad",
+    occasion: "Graduation Gifts",
+    sizes: ["A4", "A3"],
+    customization_options: ["Name", "Date", "Quote / message", "Photo"],
+    production_time: "4-6 working days",
+    is_featured: true,
+    is_bestseller: false,
+    is_active: true,
+    created_at: now,
+    updated_at: now,
+  },
+  {
+    id: "prod-7",
+    name: "Family Love Mirror",
+    slug: "family-love-mirror",
+    price: 119,
+    price_label: "From RM119",
+    description: "Family name mirror board designed for cozy home gifting moments.",
+    category_id: "cat-family",
+    occasion: "Family Gifts",
+    sizes: ["A4", "A3", "A2"],
+    customization_options: ["Name", "Date", "Quote / message", "Photo", "Bulk quantity"],
+    production_time: "5-7 working days",
+    is_featured: true,
+    is_bestseller: false,
+    is_active: true,
+    created_at: now,
+    updated_at: now,
+  },
+  {
+    id: "prod-8",
+    name: "Corporate Appreciation Mirror",
+    slug: "corporate-appreciation-mirror",
+    price: 129,
+    price_label: "From RM129",
+    description: "Premium custom acrylic mirror gift for company appreciation events.",
+    category_id: "cat-corp",
+    occasion: "Corporate Gifts",
+    sizes: ["A4", "A3", "A2"],
+    customization_options: [
+      "Name",
+      "Date",
+      "Quote / message",
+      "Preferred color",
+      "Bulk quantity",
+      "Gift wrapping",
+    ],
+    production_time: "5-8 working days",
+    is_featured: true,
+    is_bestseller: true,
+    is_active: true,
+    created_at: now,
+    updated_at: now,
+  },
+];
+
+const referenceProductImages = [
+  "/images/products-cropped/product-1.jpg",
+  "/images/products-cropped/product-2.jpg",
+  "/images/products-cropped/product-3.jpg",
+  "/images/products-cropped/product-4.jpg",
+  "/images/products-cropped/product-5.jpg",
+  "/images/products-cropped/product-6.jpg",
+  "/images/products-cropped/product-7.jpg",
+  "/images/products-cropped/product-8.jpg",
+  "/images/products-cropped/product-9.jpg",
+  "/images/products-cropped/product-10.jpg",
+];
+
+export const mockProductImages: ProductImage[] = productList.flatMap((product, index) => {
+  const main = referenceProductImages[index % referenceProductImages.length];
+  const altA = referenceProductImages[(index + 1) % referenceProductImages.length];
+  const altB = referenceProductImages[(index + 2) % referenceProductImages.length];
+  return [
+    {
+      id: `${product.id}-img-1`,
+      product_id: product.id,
+      image_url: main,
+      sort_order: 1,
+      is_main: true,
+    },
+    {
+      id: `${product.id}-img-2`,
+      product_id: product.id,
+      image_url: altA,
+      sort_order: 2,
+      is_main: false,
+    },
+    {
+      id: `${product.id}-img-3`,
+      product_id: product.id,
+      image_url: altB,
+      sort_order: 3,
+      is_main: false,
+    },
+  ];
+});
+
+export const mockProducts: Product[] = productList.map((product) => ({
+  ...product,
+  images: mockProductImages.filter((imageItem) => imageItem.product_id === product.id),
+  category: mockCategories.find((category) => category.id === product.category_id) ?? null,
+}));
+
+export const mockGalleryImages: GalleryImage[] = [
+  "Teacher’s Day",
+  "Birthday",
+  "Couple",
+  "Wedding",
+  "Family",
+  "Corporate",
+  "Custom Design",
+].flatMap((category, catIndex) =>
+  Array.from({ length: 3 }).map((_, idx) => ({
+    id: `gallery-${catIndex + 1}-${idx + 1}`,
+    title: `${category} Mirror Art ${idx + 1}`,
+    category,
+    description: `Handmade personalized acrylic mirror board for ${category.toLowerCase()} moments.`,
+    image_url: image(`photo-1492684223066-81342ee5ff30&sig=${catIndex * 5 + idx}`),
+    sort_order: catIndex * 10 + idx + 1,
+    is_active: true,
+  })),
+);
+
+export const mockWebsiteContent: Record<string, string> = {
+  hero_headline: "Colorful Custom Acrylic Art Gifts",
+  hero_subtitle:
+    "Personalized, handmade with love. Perfect for Teachers, Birthdays, Weddings, Anniversaries, and every special moment.",
+  hero_background_image: "/images/generated/hero-background-user.png",
+  hero_product_image: "/images/reference/hero-product-clean.jpg",
+  featured_title: "Featured Picks",
+  featured_subtitle: "Handpicked bestsellers made to make you smile!",
+  about_text:
+    "Artful Mirrors creates colorful handmade acrylic mirror gifts designed to celebrate people and memories in the most personal way.",
+  how_it_works:
+    "Choose design, personalize it, review preview, confirm via WhatsApp, then we produce and deliver.",
+  why_choose_us:
+    "Handmade with love, premium acrylic material, colorful design, and WhatsApp-friendly ordering.",
+  faq_json: JSON.stringify([
+    {
+      question: "Can I customize my own design or text?",
+      answer: "Yes, we specialize in fully personalized handmade designs.",
+    },
+    {
+      question: "Can I use my own photo?",
+      answer: "Absolutely. You can send your photo directly through WhatsApp.",
+    },
+    {
+      question: "Can I add name and date?",
+      answer: "Yes, name and date customization is available for all products.",
+    },
+    {
+      question: "Do I get a preview before production?",
+      answer: "Yes, we will prepare a design preview before production.",
+    },
+    {
+      question: "What are the available sizes?",
+      answer: "Common sizes include A5, A4, A3, and selected large formats.",
+    },
+    {
+      question: "How long does production take?",
+      answer: "Production usually takes 3 to 8 working days depending on design complexity.",
+    },
+    {
+      question: "Do you deliver nationwide?",
+      answer: "Yes, nationwide delivery is available.",
+    },
+    {
+      question: "Can I order in bulk for school or company gifts?",
+      answer: "Yes, bulk orders are welcome with custom pricing and support.",
+    },
+    {
+      question: "How do I place an order?",
+      answer: "Choose your design and click Order via WhatsApp.",
+    },
+  ]),
+  contact_text:
+    "Chat with us to personalize your acrylic mirror gift. We reply quickly and help from concept to delivery.",
+  footer_text:
+    "Colorful handmade acrylic mirror art and custom gift boards crafted to celebrate your special moments.",
+};
+
+export const mockBrandingSettings: BrandingSettings = {
+  id: "brand-1",
+  brand_name: "Artful Mirrors",
+  tagline: "Colorful Custom Acrylic Art Gifts",
+  logo_url: "",
+  favicon_url: "",
+  primary_color: "#F75C9C",
+  secondary_color: "#7CCBFF",
+  accent_color: "#FFD166",
+  font_heading: "Pacifico",
+  font_body: "Nunito",
+  instagram_url: "https://instagram.com/artfulmirrors",
+  tiktok_url: "https://tiktok.com/@artfulmirrors",
+  facebook_url: "https://facebook.com/artfulmirrors",
+};
+
+export const mockWhatsAppSettings: WhatsAppSettings = {
+  id: "whatsapp-1",
+  phone_number: "60123456789",
+  product_message_template:
+    "Hi, I’m interested in this product:\n\nProduct: [Product Name]\nPrice: [Product Price]\nSize:\nName/Text:\nDate:\nPhoto: I will send here\nQuantity:\nSpecial Request:\n\nCan you help me place this order?",
+  custom_order_message_template:
+    "Hi, I want to make a custom acrylic mirror art.\n\nName:\nPhone:\nProduct Type:\nOccasion:\nSize:\nQuantity:\nBudget:\nText/Quote/Name/Date:\nPreferred Color:\nSpecial Request:\n\nI will send the photo here.\n\nPlease help me with the design preview.",
+  floating_button_enabled: true,
+  floating_button_text: "Order on WhatsApp",
+};
